@@ -26,6 +26,7 @@ class ConventionsPlugin : Plugin<Project> {
                 //  kotlin-compiler-embeddable 2.2.21 and fails to initialize when forced to 2.4.20.
                 //  Tracked by https://github.com/usefulness/project-starter/pull/883
                 if (configuration.name.startsWith("ktlint")) return@configureEach
+                if (configuration.name.startsWith("dokka")) return@configureEach
                 configuration.resolutionStrategy.eachDependency { details ->
                     if (details.requested.group == "org.jetbrains.kotlin" && details.requested.name.startsWith("kotlin")) {
                         details.useVersion(kotlinVersion)
