@@ -22,9 +22,6 @@ class ConventionsPlugin : Plugin<Project> {
         pluginManager.withPlugin("org.jetbrains.kotlin.jvm") {
             val kotlinVersion = getKotlinPluginVersion()
             configurations.configureEach { configuration ->
-                // TODO: drop once ktlint runs on a Kotlin version matching KGP. ktlint 1.8.0 bundles
-                //  kotlin-compiler-embeddable 2.2.21 and fails to initialize when forced to 2.4.20.
-                //  Tracked by https://github.com/usefulness/project-starter/pull/883
                 if (configuration.name.startsWith("ktlint")) return@configureEach
                 if (configuration.name.startsWith("dokka")) return@configureEach
                 configuration.resolutionStrategy.eachDependency { details ->
