@@ -72,7 +72,7 @@ After applying _Library_/_Application_ plugin following tasks become available:
 - `./gradlew projectLint`  
   Runs Android lint checks against all modules (if custom lint checks are applied then for Kotlin modules too)
 - `./gradlew projectCodeStyle`  
-  Verifies if code style matches modern standards using tools such as [`ktlint`](https://github.com/pinterest/ktlint) with predefined config.
+  Verifies if code style matches modern standards using tools such as [`ktlint`](https://github.com/ktlint/ktlint) with predefined config.
 
 Those tasks allow you to run tests efficiently for all modules by typing just a single task.
 
